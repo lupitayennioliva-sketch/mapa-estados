@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa Interactivo - México</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Mapa Interactivo con Datos Abiertos (México)</h1>
+    <div class="controles">
+      <label>
+        Indicador:
+        <select id="indicador">
+          <option value="poblacion">Población (Millones)</option>
+          <option value="pobreza">Pobreza (%)</option>
+          <option value="escolaridad">Escolaridad (Años)</option>
+        </select>
+      </label>
+
+      <label>
+        Año:
+        <select id="anio">
+          <option value="2020">2020</option>
+          <option value="2024" selected>2024</option>
+        </select>
+      </label>
+
+      <label>
+        <input type="checkbox" id="toggle-puntos" checked />
+        Universidades y hospitales
+      </label>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div id="map"></div>
+
+    <aside class="panel">
+      <h2>Detalle del estado</h2>
+      <div id="detalle">Haz clic en un estado.</div>
+
+      <h2>Hallazgos</h2>
+      <p class="hallazgo">
+        Se observa una brecha regional entre el norte/centro y el sur de México: los estados del sur (como Chiapas, Guerrero y Oaxaca) registran mayor porcentaje de pobreza y menor escolaridad promedio, mientras que entidades del norte, Bajío y la CDMX presentan mayor escolaridad y concentración de servicios educativos y de salud.
+      </p>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
